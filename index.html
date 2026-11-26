@@ -13,7 +13,7 @@
    PICTURE the setlist itself, with a strip of numbers and names across the blue band
    COLOUR deep blue band, white page (deep ink at night), one colour per instrument
    TYPE Barlow Condensed for numbers and titles, Barlow for text
-   LAYOUT blue band with title, tools and setlist strip; one 760px column of songs below; stacks under 600px */
+   LAYOUT blue band with title and setlist strip; one 760px column of songs below; stacks under 600px */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1424);--ink:light-dark(#141821,#edf0f6);--mute:light-dark(#596072,#9ba4b7);--linha:light-dark(#e2e5eb,#24304a);--sup:light-dark(#f3f5f9,#131d33);--campo:light-dark(#0b3a7a,#0a2a5a);--neutro:light-dark(#0b3a7a,#8db4ee);--perigo:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -24,37 +24,15 @@ button{font:inherit}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--neutro) 70%,transparent);outline-offset:2px}
 .banda{background:var(--campo);color:#fff;padding:clamp(28px,4vw,48px) max(5vw,16px) 0}
 .banda :focus-visible{outline-color:#fff}
-.banda-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:end}
+.banda-in{max-width:760px;margin:0 auto}
 .banda h1{margin:0;font:700 clamp(38px,6vw,52px)/1.02 'Barlow Condensed',sans-serif;letter-spacing:-.01em;text-wrap:balance}
-.sub{margin:8px 0 0;color:#cbd8ef;max-width:46ch}
-.ferr{display:flex;gap:8px;flex-wrap:wrap}
-.setlist{grid-column:1/-1;display:flex;overflow-x:auto;margin-top:12px;scrollbar-width:none}
+.sub{margin:8px 0 0;color:#cbd8ef;max-width:52ch}
+.setlist{display:flex;overflow-x:auto;margin-top:22px;scrollbar-width:none}
 .sl{flex:none;display:flex;align-items:baseline;gap:8px;max-width:15em;padding:10px 18px 14px 0;margin-right:4px;border:0;border-top:3px solid rgba(255,255,255,.22);background:none;color:#fff;cursor:pointer;font-family:'Barlow Condensed',sans-serif;text-align:left}
 .sl b{font-size:30px;line-height:1}
 .sl span{font-size:17px;color:#cbd8ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sl:hover,.sl.aqui{border-top-color:#fff}
 .sl.aqui span{color:#fff}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--linha);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap}
-.btn:hover{border-color:var(--mute)}
-.btn.cheio{background:var(--neutro);border-color:var(--neutro);color:var(--bg)}
-.btn.ativo{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.btn.perigo{color:var(--perigo)}
-.btn.perigo[data-armado]{background:var(--perigo);border-color:var(--perigo);color:var(--bg)}
-.btn.mini{min-width:44px;padding:0 10px}
-.banda .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.42)}
-.banda .btn:hover{border-color:#fff}
-.banda .btn.cheio{background:#fff;color:#0b3a7a;border-color:#fff}
-.transf{max-width:760px;margin:0 auto;padding:24px max(5vw,16px) 8px}
-.transf-in{padding:18px;border-radius:14px;background:var(--sup)}
-.transf h2,.edicao h3{margin:0 0 4px;font:600 24px/1.1 'Barlow Condensed',sans-serif}
-.dica{margin:0 0 12px;font-size:15px;color:var(--mute)}
-.msg{margin:10px 0 0;font-size:15px;font-weight:500}
-.msg:empty{display:none}
-.msg.aviso{color:var(--perigo)}
-textarea{display:block;width:100%;min-height:150px;resize:vertical;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
-input[type=url],input[type=text],textarea{width:100%;padding:10px 12px;border:1.5px solid var(--linha);border-radius:8px;background:var(--bg);color:var(--ink)}
-input[type=url],input[type=text]{font:16px 'Barlow',sans-serif}
-input:focus,textarea:focus{outline:none;border-color:var(--neutro)}
 .lista{max-width:760px;margin:0 auto;padding:8px max(5vw,16px) 72px}
 .musica{--c:var(--neutro);border-bottom:1px solid var(--linha)}
 .cab{width:100%;display:grid;grid-template-columns:3.4rem minmax(0,1fr) 24px;gap:14px;align-items:center;padding:20px 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
@@ -90,20 +68,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--neutro)}
 .pos{flex:1;height:28px;margin:0;accent-color:var(--c);cursor:pointer}
 .pos:disabled{cursor:default}
 .tempo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.edicao{margin-top:16px;padding:18px;border-radius:14px;background:var(--sup)}
-.grupo{margin-top:16px}
-.grupo-tit{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-weight:600}
-.grupo-tit i{width:10px;height:10px;border-radius:50%;background:var(--ci)}
-.campo{margin-bottom:10px}
-.campo label{display:block;margin-bottom:4px;font-size:14px;color:var(--mute)}
-.ed-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.ed-acoes .esp{flex:1}
-.vazio{padding:56px 0;text-align:center;color:var(--mute)}
-.vazio p{margin:0 0 14px;font-size:17px}
-.rodape{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:14px;color:var(--mute)}
 @media(max-width:600px){
-.banda-in{grid-template-columns:minmax(0,1fr)}
 .cab{grid-template-columns:2.4rem minmax(0,1fr) 22px;gap:10px}
 .num{font-size:36px}
 .nome{font-size:24px}
@@ -120,43 +85,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--neutro)}
 
 <header class="banda">
     <div class="banda-in">
-        <div>
-            <h1>Repertório para ensaio</h1>
-            <p class="sub"><span id="total"></span>. Abra uma música, escolha o seu instrumento e toque junto com a trilha.</p>
-        </div>
-        <div class="ferr">
-            <button class="btn cheio" id="btn-adicionar">Adicionar música</button>
-            <button class="btn" id="btn-transferir" aria-expanded="false" aria-controls="transf">Exportar ou importar</button>
-        </div>
+        <h1>Repertório para ensaio</h1>
+        <p class="sub"><span id="total"></span>. Abra uma música, escolha o seu instrumento e toque junto com a trilha.</p>
         <nav class="setlist" id="setlist" aria-label="Ordem das músicas"></nav>
     </div>
 </header>
 
-<section class="transf" id="transf" hidden>
-    <div class="transf-in">
-        <h2>Levar o repertório para outro aparelho</h2>
-        <p class="dica">Copie o texto abaixo e cole no outro aparelho, ou mande para a equipe por mensagem. Para importar, cole aqui um repertório exportado ou abra o arquivo.</p>
-        <textarea id="json" spellcheck="false" aria-label="Repertório em texto"></textarea>
-        <div class="ed-acoes">
-            <button class="btn" id="t-copiar">Copiar</button>
-            <button class="btn" id="t-abrir">Abrir arquivo</button>
-            <button class="btn" id="t-padrao">Voltar ao repertório original</button>
-            <span class="esp"></span>
-            <button class="btn cheio" id="t-importar">Importar este texto</button>
-        </div>
-        <p class="msg" id="t-msg" role="status"></p>
-        <input type="file" id="input-importar" accept=".json,application/json,text/plain" hidden>
-    </div>
-</section>
-
 <main class="lista" id="lista-musicas"></main>
-<p class="rodape">Músicas adicionadas ou editadas ficam salvas só neste navegador. Para passar para outra pessoa, use Exportar ou importar.</p>
 
 <script>
 {
     /* =====================================================================
-       REPERTÓRIO ORIGINAL
-       É o que aparece para quem abre a página pela primeira vez.
+       REPERTÓRIO
        Cole o link de cada trilha entre as aspas.
          canto
          violao, violao_isolado      (violão e guitarra juntos)
@@ -164,7 +104,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--neutro)}
          cajon,  cajon_isolado
          teclado, teclado_isolado
        ===================================================================== */
-    const REPERTORIO_INICIAL = [
+    const REPERTORIO = [
         {
             nome: 'Muitos virão de Louvar',
             links: {
@@ -250,39 +190,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--neutro)}
     ];
     const CHAVES = INSTRUMENTOS.flatMap(i => i.faixas.map(f => f.chave));
 
-    const STORAGE_KEY = 'repertorio-ensaio-publicado-v1';
-
-    /* ---------- Persistência ---------- */
-    function novaMusica(nome = 'Nova música') {
-        const links = {};
-        CHAVES.forEach(c => links[c] = '');
-        return { id: 'm' + Date.now() + Math.random().toString(36).slice(2, 7), nome, links };
-    }
-
-    function normalizar(lista) {
-        if (!Array.isArray(lista)) return [];
-        return lista.filter(m => m && typeof m === 'object').map(m => {
-            const base = novaMusica(String(m.nome || 'Sem nome'));
-            if (m.id) base.id = String(m.id);
-            CHAVES.forEach(c => base.links[c] = String((m.links && m.links[c]) || ''));
-            return base;
-        });
-    }
-
-    function carregar() {
-        try {
-            const salvo = localStorage.getItem(STORAGE_KEY);
-            if (salvo) { const l = normalizar(JSON.parse(salvo)); if (l.length) return l; }
-        } catch (e) { /* armazenamento indisponível */ }
-        return normalizar(REPERTORIO_INICIAL);
-    }
-
-    function salvar() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(repertorio)); } catch (e) { /* ignora */ }
-    }
-
-    let repertorio = carregar();
-
     /* Converte links comuns de compartilhamento em links de reprodução direta */
     function linkDireto(url) {
         url = (url || '').trim();
@@ -300,49 +207,25 @@ input:focus,textarea:focus{outline:none;border-color:var(--neutro)}
     }
 
     /* ---------- Renderização ---------- */
-    const abertas = new Set(repertorio[0] ? [repertorio[0].id] : []);
+    const abertas = new Set([0]);
     const fmt = s => { if (!isFinite(s) || s < 0) s = 0; s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
     const ICONE_PLAY = '<svg class="ic-play" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
     const ICONE_PAUSA = '<svg class="ic-pausa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
 
-    function render() {
-        const n = repertorio.length;
-        document.getElementById('total').textContent = n === 1 ? '1 música' : n + ' músicas';
-        document.getElementById('setlist').innerHTML = repertorio.map((m, i) =>
-            `<button class="sl${abertas.has(m.id) ? ' aqui' : ''}" data-ir="${esc(m.id)}" title="${esc(m.nome)}"><b>${i + 1}</b><span>${esc(m.nome)}</span></button>`
-        ).join('');
-        const lista = document.getElementById('lista-musicas');
-        if (!n) {
-            lista.innerHTML = `<div class="vazio"><p>O repertório está vazio.</p><button class="btn cheio" data-acao="nova">Adicionar a primeira música</button></div>`;
-            return;
-        }
-        lista.innerHTML = repertorio.map(cardHTML).join('');
-    }
-
     function cardHTML(m, i) {
-        const aberta = abertas.has(m.id);
+        const aberta = abertas.has(i);
         const total = CHAVES.filter(k => m.links[k]).length;
         const faltam = INSTRUMENTOS.filter(inst => inst.faixas.every(f => !m.links[f.chave])).map(inst => inst.nome.toLowerCase());
         let meta = total === CHAVES.length ? '<span>Todas as trilhas</span>'
-            : total ? `<span>${total} de ${CHAVES.length} trilhas</span>` : '<span class="falta">Sem trilhas cadastradas</span>';
-        if (total && faltam.length) meta += `<span class="falta">Falta ${esc(faltam.join(', '))}</span>`;
+            : total ? `<span>${total} de ${CHAVES.length} trilhas</span>` : '<span class="falta">Trilhas ainda não disponíveis</span>';
+        if (total && faltam.length) meta += `<span class="falta">Sem trilha de ${esc(faltam.join(', '))}</span>`;
 
         const insts = INSTRUMENTOS.map(inst =>
             `<button class="inst" data-acao="instrumento" data-inst="${inst.id}" style="--ci:${inst.cor}"><i></i>${inst.nome}</button>`
         ).join('');
 
-        const campos = INSTRUMENTOS.map(inst => `
-            <div class="grupo" style="--ci:${inst.cor}">
-                <div class="grupo-tit"><i></i>${inst.nome}</div>
-                ${inst.faixas.map(f => `
-                    <div class="campo">
-                        <label for="${esc(m.id)}-${f.chave}">${f.rotulo}</label>
-                        <input type="url" id="${esc(m.id)}-${f.chave}" data-campo="${f.chave}" placeholder="Link do áudio em MP3 ou WAV" value="${esc(m.links[f.chave])}">
-                    </div>`).join('')}
-            </div>`).join('');
-
         return `
-        <article class="musica${aberta ? ' aberta' : ''}" data-id="${esc(m.id)}">
+        <article class="musica${aberta ? ' aberta' : ''}" data-indice="${i}" id="musica-${i + 1}">
             <button class="cab" data-acao="abrir" aria-expanded="${aberta}">
                 <span class="num">${i + 1}</span>
                 <span class="tit"><span class="nome">${esc(m.nome)}</span><span class="meta">${meta}</span></span>
@@ -361,38 +244,17 @@ input:focus,textarea:focus{outline:none;border-color:var(--neutro)}
                     </div>
                     <audio preload="none"></audio>
                 </div>
-                <div class="acoes">
-                    <button class="btn" data-acao="editar">Editar música</button>
-                </div>
-                <div class="edicao" hidden>
-                    <h3>Editar música</h3>
-                    <p class="dica">Links do Google Drive e do Dropbox são convertidos para tocar direto aqui.</p>
-                    <div class="campo">
-                        <label for="${esc(m.id)}-nome">Nome da música</label>
-                        <input type="text" id="${esc(m.id)}-nome" data-campo="nome" value="${esc(m.nome)}">
-                    </div>
-                    ${campos}
-                    <div class="ed-acoes">
-                        <button class="btn cheio" data-acao="salvar">Salvar</button>
-                        <button class="btn" data-acao="cancelar">Cancelar</button>
-                        <span class="esp"></span>
-                        <button class="btn mini" data-acao="subir" aria-label="Mover para cima">↑</button>
-                        <button class="btn mini" data-acao="descer" aria-label="Mover para baixo">↓</button>
-                        <button class="btn perigo" data-acao="excluir">Excluir</button>
-                    </div>
-                </div>
             </div>
         </article>`;
     }
 
-    /* Botão que pede um segundo clique para confirmar (o visualizador bloqueia confirm()) */
-    function confirmarNoBotao(btn, texto, acao) {
-        if (btn.dataset.armado) { acao(); return; }
-        const original = btn.textContent;
-        btn.dataset.armado = '1';
-        btn.textContent = texto;
-        setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armado; btn.textContent = original; } }, 4000);
-    }
+    const n = REPERTORIO.length;
+    document.getElementById('total').textContent = n === 1 ? '1 música' : n + ' músicas';
+    document.getElementById('setlist').innerHTML = REPERTORIO.map((m, i) =>
+        `<button class="sl${abertas.has(i) ? ' aqui' : ''}" data-ir="${i}" title="${esc(m.nome)}"><b>${i + 1}</b><span>${esc(m.nome)}</span></button>`
+    ).join('');
+    const lista = document.getElementById('lista-musicas');
+    lista.innerHTML = REPERTORIO.map(cardHTML).join('');
 
     /* ---------- Player ---------- */
     function atualizarTransporte(card) {
@@ -413,7 +275,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--neutro)}
     }
 
     function tocar(card, chave, descricao) {
-        const musica = repertorio.find(m => m.id === card.dataset.id);
+        const musica = REPERTORIO[+card.dataset.indice];
         const audio = card.querySelector('audio');
         const status = card.querySelector('.status');
         const url = linkDireto(musica.links[chave]);
@@ -426,7 +288,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--neutro)}
         if (!url) {
             audio.removeAttribute('src');
             audio.load();
-            status.textContent = `${descricao}: link ainda não cadastrado. Adicione em Editar música.`;
+            status.textContent = `${descricao}: trilha ainda não disponível para esta música.`;
             status.classList.add('aviso');
             atualizarTransporte(card);
             return;
@@ -443,7 +305,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--neutro)}
             atualizarTransporte(card);
         };
         audio.onerror = () => {
-            status.textContent = `${descricao}: o áudio não carregou. Confira o link em Editar música.`;
+            status.textContent = `${descricao}: o áudio não carregou. Tente de novo em instantes.`;
             status.classList.add('aviso');
         };
         atualizarTransporte(card);
@@ -466,23 +328,19 @@ input:focus,textarea:focus{outline:none;border-color:var(--neutro)}
         }, true));
 
     function abrirMusica(card, abrir) {
-        const id = card.dataset.id;
+        const i = +card.dataset.indice;
         card.classList.toggle('aberta', abrir);
         card.querySelector('.cab').setAttribute('aria-expanded', abrir);
-        if (abrir) abertas.add(id); else { abertas.delete(id); card.querySelector('audio').pause(); }
-        document.querySelectorAll('.sl').forEach(s => s.classList.toggle('aqui', abertas.has(s.dataset.ir)));
+        if (abrir) abertas.add(i); else { abertas.delete(i); card.querySelector('audio').pause(); }
+        document.querySelectorAll('.sl').forEach(s => s.classList.toggle('aqui', abertas.has(+s.dataset.ir)));
     }
 
     /* ---------- Eventos ---------- */
-    const lista = document.getElementById('lista-musicas');
-
     lista.addEventListener('click', e => {
         const btn = e.target.closest('[data-acao]');
         if (!btn) return;
         const acao = btn.dataset.acao;
-        if (acao === 'nova') { adicionar(); return; }
         const card = btn.closest('.musica');
-        const idx = repertorio.findIndex(m => m.id === card.dataset.id);
 
         if (acao === 'abrir') {
             abrirMusica(card, !card.classList.contains('aberta'));
@@ -516,48 +374,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--neutro)}
             });
             else audio.pause();
         }
-
-        else if (acao === 'editar') {
-            const ed = card.querySelector('.edicao');
-            ed.hidden = !ed.hidden;
-            btn.classList.toggle('ativo', !ed.hidden);
-        }
-
-        else if (acao === 'cancelar') {
-            render();
-        }
-
-        else if (acao === 'salvar') {
-            const m = repertorio[idx];
-            const nome = card.querySelector('[data-campo="nome"]').value.trim();
-            m.nome = nome || 'Sem nome';
-            CHAVES.forEach(c => m.links[c] = card.querySelector(`[data-campo="${c}"]`).value.trim());
-            salvar();
-            render();
-        }
-
-        else if (acao === 'excluir') {
-            confirmarNoBotao(btn, 'Clique de novo para excluir', () => {
-                abertas.delete(repertorio[idx].id);
-                repertorio.splice(idx, 1);
-                salvar();
-                render();
-            });
-        }
-
-        else if (acao === 'subir' || acao === 'descer') {
-            const destino = acao === 'subir' ? idx - 1 : idx + 1;
-            if (destino < 0 || destino >= repertorio.length) return;
-            [repertorio[idx], repertorio[destino]] = [repertorio[destino], repertorio[idx]];
-            salvar();
-            render();
-            const movido = lista.querySelector(`.musica[data-id="${CSS.escape(repertorio[destino].id)}"]`);
-            if (movido) {
-                abrirMusica(movido, true);
-                movido.querySelector('.edicao').hidden = false;
-                movido.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }
     });
 
     lista.addEventListener('input', e => {
@@ -568,81 +384,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--neutro)}
     document.getElementById('setlist').addEventListener('click', e => {
         const b = e.target.closest('[data-ir]');
         if (!b) return;
-        const card = lista.querySelector(`.musica[data-id="${CSS.escape(b.dataset.ir)}"]`);
+        const card = lista.querySelector(`.musica[data-indice="${+b.dataset.ir}"]`);
         if (!card) return;
         abrirMusica(card, true);
         card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-
-    function adicionar() {
-        const m = novaMusica();
-        repertorio.push(m);
-        abertas.add(m.id);
-        salvar();
-        render();
-        const card = lista.querySelector(`.musica[data-id="${CSS.escape(m.id)}"]`);
-        card.querySelector('.edicao').hidden = false;
-        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        const inputNome = card.querySelector('[data-campo="nome"]');
-        inputNome.focus();
-        inputNome.select();
-    }
-    document.getElementById('btn-adicionar').addEventListener('click', adicionar);
-
-    /* Exportar / importar: para levar o repertório a outro aparelho ou compartilhar com a equipe */
-    const transf = document.getElementById('transf');
-    const caixaJson = document.getElementById('json');
-    const msgT = document.getElementById('t-msg');
-    const btnTransf = document.getElementById('btn-transferir');
-    const avisar = (texto, erro) => { msgT.textContent = texto; msgT.classList.toggle('aviso', !!erro); };
-    const fecharTransf = () => { transf.hidden = true; btnTransf.setAttribute('aria-expanded', 'false'); };
-    function trocarRepertorio(dados) {
-        repertorio = dados;
-        abertas.clear();
-        if (dados[0]) abertas.add(dados[0].id);
-        salvar();
-        render();
-        fecharTransf();
-    }
-
-    btnTransf.addEventListener('click', () => {
-        const abrir = transf.hidden;
-        transf.hidden = !abrir;
-        btnTransf.setAttribute('aria-expanded', abrir);
-        if (abrir) { caixaJson.value = JSON.stringify(repertorio, null, 2); avisar(''); }
-    });
-
-    document.getElementById('t-copiar').addEventListener('click', () => {
-        const fallback = () => { caixaJson.select(); avisar('Texto selecionado. Use Ctrl+C, ou Copiar no celular.'); };
-        if (navigator.clipboard) navigator.clipboard.writeText(caixaJson.value).then(() => avisar('Repertório copiado.'), fallback);
-        else fallback();
-    });
-
-    document.getElementById('t-abrir').addEventListener('click', () => document.getElementById('input-importar').click());
-
-    document.getElementById('input-importar').addEventListener('change', e => {
-        const arquivo = e.target.files[0];
-        if (!arquivo) return;
-        const leitor = new FileReader();
-        leitor.onload = () => { caixaJson.value = leitor.result; avisar('Arquivo aberto. Confira e clique em Importar este texto.'); e.target.value = ''; };
-        leitor.readAsText(arquivo);
-    });
-
-    document.getElementById('t-importar').addEventListener('click', e => {
-        let dados;
-        try { dados = normalizar(JSON.parse(caixaJson.value)); } catch (err) { dados = []; }
-        if (!dados.length) { avisar('Esse texto não é um repertório exportado desta página.', true); return; }
-        confirmarNoBotao(e.currentTarget, `Trocar por ${dados.length} música${dados.length > 1 ? 's' : ''}? Clique de novo`, () => trocarRepertorio(dados));
-    });
-
-    document.getElementById('t-padrao').addEventListener('click', e => {
-        confirmarNoBotao(e.currentTarget, 'Isso desfaz suas edições. Clique de novo', () => {
-            try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* ignora */ }
-            trocarRepertorio(normalizar(REPERTORIO_INICIAL));
-        });
-    });
-
-    render();
 }
 </script>
 </body>
